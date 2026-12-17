@@ -1,0 +1,23 @@
+[
+  {
+    "id": "S1",
+    "title": "Quantum caught what RF missed",
+    "record_id": "T013132",
+    "why": "The VQC was correct while the RF-full prediction was wrong.",
+    "illustrative": true
+  },
+  {
+    "id": "S2",
+    "title": "RF right, VQC wrong",
+    "record_id": "T018487",
+    "why": "This counter-example shows why model disagreement needs human review.",
+    "illustrative": true
+  },
+  {
+    "id": "S3",
+    "title": "Novel attack",
+    "record_id": "T012575",
+    "why": "A test attack name not seen in the training pool.",
+    "illustrative": true
+  }
+]

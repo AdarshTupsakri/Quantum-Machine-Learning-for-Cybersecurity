@@ -1,0 +1,2135 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T12:39:41.899121",
+  "environment": {
+    "python": "3.13.14",
+    "qiskit": "2.6.3",
+    "qiskit_machine_learning": "0.9.1",
+    "sklearn": "1.10.0",
+    "sampler_mode": "v1_exact",
+    "shots": null,
+    "optimizer": "COBYLA",
+    "maxiter": 100,
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "data": {
+    "source": "nsl-kdd",
+    "train_pool_rows": 125673,
+    "val_rows": 300,
+    "test_eval_rows": 500,
+    "selected_features": [
+      "src_bytes",
+      "dst_bytes",
+      "same_srv_rate",
+      "dst_host_srv_count"
+    ],
+    "mi_scores": {
+      "src_bytes": 0.5658481152952355,
+      "dst_bytes": 0.441526952734854,
+      "same_srv_rate": 0.367751382135618,
+      "diff_srv_rate": 0.3589791296434297,
+      "dst_host_srv_count": 0.3356609950176155,
+      "dst_host_same_srv_rate": 0.31124813001499874,
+      "logged_in": 0.2929231614030421,
+      "dst_host_serror_rate": 0.28703318333707917,
+      "dst_host_diff_srv_rate": 0.2853447558975881,
+      "dst_host_srv_serror_rate": 0.2807403394464476,
+      "serror_rate": 0.2784611145452691,
+      "srv_serror_rate": 0.2687287766180617,
+      "count": 0.2644145670127587,
+      "dst_host_srv_diff_host_rate": 0.19056768480978148,
+      "dst_host_count": 0.14212449802721205,
+      "dst_host_same_src_port_rate": 0.13034127644461724,
+      "srv_diff_host_rate": 0.09849129311658844,
+      "srv_count": 0.06302043624787257,
+      "dst_host_srv_rerror_rate": 0.0622627561946385,
+      "rerror_rate": 0.04038936605152643,
+      "srv_rerror_rate": 0.03742447032597074,
+      "dst_host_rerror_rate": 0.036093603077520964,
+      "duration": 0.025193741339119002,
+      "hot": 0.009493545092275513,
+      "wrong_fragment": 0.006790805128002786,
+      "num_compromised": 0.0036706816538523146,
+      "root_shell": 0.00199331132981162,
+      "is_guest_login": 0.001908365200340656,
+      "land": 0.0008982189088522219,
+      "num_root": 0.0005956537237272741,
+      "urgent": 0.00017874196395695208,
+      "num_file_creations": 4.24094711519718e-05,
+      "num_failed_logins": 3.831831247969042e-05,
+      "su_attempted": 0.0,
+      "num_shells": 0.0,
+      "num_access_files": 0.0,
+      "num_outbound_cmds": 0.0,
+      "is_host_login": 0.0
+    },
+    "mi_redundancy_threshold": 0.9,
+    "test_class_counts": {
+      "normal": 215,
+      "attack": 285
+    }
+  },
+  "runs": [
+    {
+      "run_id": "lr_4f_4f_n150_s0",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7318278052223006,
+        "precision_macro": 0.785650623885918,
+        "attack_precision": 0.9470588235294117,
+        "attack_recall": 0.5649122807017544,
+        "fpr": 0.04186046511627907,
+        "accuracy": 0.734
+      },
+      "confusion_matrix": [
+        [
+          206,
+          9
+        ],
+        [
+          124,
+          161
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6862745098039216,
+        "Probe": 0.8363636363636363,
+        "R2L": 0.12987012987012986,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6383928571428571,
+      "recall_unseen_attacks": 0.29508196721311475,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.000505066666695105,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n150_s1",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7118506493506493,
+        "precision_macro": 0.7835437120149602,
+        "attack_precision": 0.9612903225806452,
+        "attack_recall": 0.5228070175438596,
+        "fpr": 0.027906976744186046,
+        "accuracy": 0.716
+      },
+      "confusion_matrix": [
+        [
+          209,
+          6
+        ],
+        [
+          136,
+          149
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6797385620915033,
+        "Probe": 0.8,
+        "R2L": 0.012987012987012988,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.5982142857142857,
+      "recall_unseen_attacks": 0.2459016393442623,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0003524000000349285,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n150_s2",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7053216871044705,
+        "precision_macro": 0.7805505142165758,
+        "attack_precision": 0.9605263157894737,
+        "attack_recall": 0.512280701754386,
+        "fpr": 0.027906976744186046,
+        "accuracy": 0.71
+      },
+      "confusion_matrix": [
+        [
+          209,
+          6
+        ],
+        [
+          139,
+          146
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6797385620915033,
+        "Probe": 0.7636363636363637,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.5892857142857143,
+      "recall_unseen_attacks": 0.22950819672131148,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00041026666652517935,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n300_s0",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 0,
+      "is_primary": true,
+      "metrics": {
+        "macro_f1": 0.7530507269945672,
+        "precision_macro": 0.7928935057787562,
+        "attack_precision": 0.9402173913043478,
+        "attack_recall": 0.6070175438596491,
+        "fpr": 0.05116279069767442,
+        "accuracy": 0.754
+      },
+      "confusion_matrix": [
+        [
+          204,
+          11
+        ],
+        [
+          112,
+          173
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7320261437908496,
+        "Probe": 0.9454545454545454,
+        "R2L": 0.11688311688311688,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6696428571428571,
+      "recall_unseen_attacks": 0.3770491803278688,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00029079999982665566,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n300_s1",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.714795441581611,
+        "precision_macro": 0.7769559500328731,
+        "attack_precision": 0.9444444444444444,
+        "attack_recall": 0.5368421052631579,
+        "fpr": 0.04186046511627907,
+        "accuracy": 0.718
+      },
+      "confusion_matrix": [
+        [
+          206,
+          9
+        ],
+        [
+          132,
+          153
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6797385620915033,
+        "Probe": 0.8181818181818182,
+        "R2L": 0.05194805194805195,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6071428571428571,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0004711333332731253,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n300_s2",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.70834143496014,
+        "precision_macro": 0.7737508991313009,
+        "attack_precision": 0.9433962264150944,
+        "attack_recall": 0.5263157894736842,
+        "fpr": 0.04186046511627907,
+        "accuracy": 0.712
+      },
+      "confusion_matrix": [
+        [
+          206,
+          9
+        ],
+        [
+          135,
+          150
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6797385620915033,
+        "Probe": 0.8,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.5982142857142857,
+      "recall_unseen_attacks": 0.26229508196721313,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0006266666667518924,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n50_s0",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7321993081479871,
+        "precision_macro": 0.7812742401805233,
+        "attack_precision": 0.9367816091954023,
+        "attack_recall": 0.5719298245614035,
+        "fpr": 0.05116279069767442,
+        "accuracy": 0.734
+      },
+      "confusion_matrix": [
+        [
+          204,
+          11
+        ],
+        [
+          122,
+          163
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6862745098039216,
+        "Probe": 0.8545454545454545,
+        "R2L": 0.14285714285714285,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6517857142857143,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00026653333316062344,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n50_s1",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7109638338408428,
+        "precision_macro": 0.7919271879003422,
+        "attack_precision": 0.9798657718120806,
+        "attack_recall": 0.512280701754386,
+        "fpr": 0.013953488372093023,
+        "accuracy": 0.716
+      },
+      "confusion_matrix": [
+        [
+          212,
+          3
+        ],
+        [
+          139,
+          146
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6797385620915033,
+        "Probe": 0.7636363636363637,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.5892857142857143,
+      "recall_unseen_attacks": 0.22950819672131148,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00028813333346988657,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_4f_4f_n50_s2",
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7360478095998001,
+        "precision_macro": 0.787861599546228,
+        "attack_precision": 0.9476744186046512,
+        "attack_recall": 0.5719298245614035,
+        "fpr": 0.04186046511627907,
+        "accuracy": 0.738
+      },
+      "confusion_matrix": [
+        [
+          206,
+          9
+        ],
+        [
+          122,
+          163
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.6928104575163399,
+        "Probe": 0.8727272727272727,
+        "R2L": 0.11688311688311688,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6517857142857143,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00034146666682014865,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n150_s0",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7537152948808823,
+        "precision_macro": 0.7807043949428055,
+        "attack_precision": 0.9090909090909091,
+        "attack_recall": 0.631578947368421,
+        "fpr": 0.08372093023255814,
+        "accuracy": 0.754
+      },
+      "confusion_matrix": [
+        [
+          197,
+          18
+        ],
+        [
+          105,
+          180
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8496732026143791,
+        "Probe": 0.8545454545454545,
+        "R2L": 0.03896103896103896,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7142857142857143,
+      "recall_unseen_attacks": 0.32786885245901637,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.00047379999993305927,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n150_s1",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7655864945764328,
+        "precision_macro": 0.796560204837949,
+        "attack_precision": 0.9329896907216495,
+        "attack_recall": 0.6350877192982456,
+        "fpr": 0.06046511627906977,
+        "accuracy": 0.766
+      },
+      "confusion_matrix": [
+        [
+          202,
+          13
+        ],
+        [
+          104,
+          181
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7843137254901961,
+        "Probe": 0.9818181818181818,
+        "R2L": 0.09090909090909091,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7008928571428571,
+      "recall_unseen_attacks": 0.39344262295081966,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0005586000000524413,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n150_s2",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7490352916611455,
+        "precision_macro": 0.7885938359933957,
+        "attack_precision": 0.9347826086956522,
+        "attack_recall": 0.6035087719298246,
+        "fpr": 0.05581395348837209,
+        "accuracy": 0.75
+      },
+      "confusion_matrix": [
+        [
+          203,
+          12
+        ],
+        [
+          113,
+          172
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7777777777777778,
+        "Probe": 0.9636363636363636,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6785714285714286,
+      "recall_unseen_attacks": 0.32786885245901637,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0003305333334537863,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n300_s0",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 0,
+      "is_primary": true,
+      "metrics": {
+        "macro_f1": 0.7537152948808823,
+        "precision_macro": 0.7807043949428055,
+        "attack_precision": 0.9090909090909091,
+        "attack_recall": 0.631578947368421,
+        "fpr": 0.08372093023255814,
+        "accuracy": 0.754
+      },
+      "confusion_matrix": [
+        [
+          197,
+          18
+        ],
+        [
+          105,
+          180
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8562091503267973,
+        "Probe": 0.8909090909090909,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7008928571428571,
+      "recall_unseen_attacks": 0.3770491803278688,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0004375333334489066,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n300_s1",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7451426599079303,
+        "precision_macro": 0.7824292856653654,
+        "attack_precision": 0.9247311827956989,
+        "attack_recall": 0.6035087719298246,
+        "fpr": 0.06511627906976744,
+        "accuracy": 0.746
+      },
+      "confusion_matrix": [
+        [
+          201,
+          14
+        ],
+        [
+          113,
+          172
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.803921568627451,
+        "Probe": 0.8545454545454545,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6741071428571429,
+      "recall_unseen_attacks": 0.3442622950819672,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0005274666665779174,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n300_s2",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7431946584488958,
+        "precision_macro": 0.779381866019716,
+        "attack_precision": 0.9197860962566845,
+        "attack_recall": 0.6035087719298246,
+        "fpr": 0.06976744186046512,
+        "accuracy": 0.744
+      },
+      "confusion_matrix": [
+        [
+          200,
+          15
+        ],
+        [
+          113,
+          172
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7712418300653595,
+        "Probe": 0.9636363636363636,
+        "R2L": 0.012987012987012988,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6875,
+      "recall_unseen_attacks": 0.29508196721311475,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0004749999998239218,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n50_s0",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.6446310698647147,
+        "precision_macro": 0.7227674286497816,
+        "attack_precision": 0.8881118881118881,
+        "attack_recall": 0.4456140350877193,
+        "fpr": 0.07441860465116279,
+        "accuracy": 0.652
+      },
+      "confusion_matrix": [
+        [
+          199,
+          16
+        ],
+        [
+          158,
+          127
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.43137254901960786,
+        "Probe": 0.7818181818181819,
+        "R2L": 0.23376623376623376,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.49107142857142855,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0003492666664897115,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n50_s1",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.736931569830503,
+        "precision_macro": 0.8033675955953755,
+        "attack_precision": 0.9813664596273292,
+        "attack_recall": 0.5543859649122806,
+        "fpr": 0.013953488372093023,
+        "accuracy": 0.74
+      },
+      "confusion_matrix": [
+        [
+          212,
+          3
+        ],
+        [
+          127,
+          158
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7320261437908496,
+        "Probe": 0.8,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6294642857142857,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0006095333333178132,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "lr_full_full_n50_s2",
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7454613963146017,
+        "precision_macro": 0.7771577380952381,
+        "attack_precision": 0.9114583333333334,
+        "attack_recall": 0.6140350877192983,
+        "fpr": 0.07906976744186046,
+        "accuracy": 0.746
+      },
+      "confusion_matrix": [
+        [
+          198,
+          17
+        ],
+        [
+          110,
+          175
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7908496732026143,
+        "Probe": 0.8909090909090909,
+        "R2L": 0.06493506493506493,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6919642857142857,
+      "recall_unseen_attacks": 0.32786885245901637,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.0004685333333327435,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n150_s0",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.740871235100096,
+        "precision_macro": 0.781895777178796,
+        "attack_precision": 0.9285714285714286,
+        "attack_recall": 0.5929824561403508,
+        "fpr": 0.06046511627906977,
+        "accuracy": 0.742
+      },
+      "confusion_matrix": [
+        [
+          202,
+          13
+        ],
+        [
+          116,
+          169
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7777777777777778,
+        "Probe": 0.9090909090909091,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6785714285714286,
+      "recall_unseen_attacks": 0.2786885245901639,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10295526666656467,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n150_s1",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7442805423668748,
+        "precision_macro": 0.7944961568295607,
+        "attack_precision": 0.9540229885057471,
+        "attack_recall": 0.5824561403508772,
+        "fpr": 0.037209302325581395,
+        "accuracy": 0.746
+      },
+      "confusion_matrix": [
+        [
+          207,
+          8
+        ],
+        [
+          119,
+          166
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7647058823529411,
+        "Probe": 0.8909090909090909,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6473214285714286,
+      "recall_unseen_attacks": 0.3442622950819672,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10192880000007183,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n150_s2",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7487689679429204,
+        "precision_macro": 0.7925347222222222,
+        "attack_precision": 0.9444444444444444,
+        "attack_recall": 0.5964912280701754,
+        "fpr": 0.046511627906976744,
+        "accuracy": 0.75
+      },
+      "confusion_matrix": [
+        [
+          205,
+          10
+        ],
+        [
+          115,
+          170
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7450980392156863,
+        "Probe": 0.8909090909090909,
+        "R2L": 0.09090909090909091,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6875,
+      "recall_unseen_attacks": 0.26229508196721313,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10260586666678743,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n300_s0",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 0,
+      "is_primary": true,
+      "metrics": {
+        "macro_f1": 0.7778000200180162,
+        "precision_macro": 0.8041666666666667,
+        "attack_precision": 0.935,
+        "attack_recall": 0.656140350877193,
+        "fpr": 0.06046511627906977,
+        "accuracy": 0.778
+      },
+      "confusion_matrix": [
+        [
+          202,
+          13
+        ],
+        [
+          98,
+          187
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.869281045751634,
+        "Probe": 0.8909090909090909,
+        "R2L": 0.06493506493506493,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.71875,
+      "recall_unseen_attacks": 0.4262295081967213,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10212053333346678,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n300_s1",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7755654947979288,
+        "precision_macro": 0.807969485747076,
+        "attack_precision": 0.9481865284974094,
+        "attack_recall": 0.6421052631578947,
+        "fpr": 0.046511627906976744,
+        "accuracy": 0.776
+      },
+      "confusion_matrix": [
+        [
+          205,
+          10
+        ],
+        [
+          102,
+          183
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8104575163398693,
+        "Probe": 0.9090909090909091,
+        "R2L": 0.11688311688311688,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.65625,
+      "recall_unseen_attacks": 0.5901639344262295,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10374146666678523,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n300_s2",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7379708462332302,
+        "precision_macro": 0.7911978527879984,
+        "attack_precision": 0.9532163742690059,
+        "attack_recall": 0.5719298245614035,
+        "fpr": 0.037209302325581395,
+        "accuracy": 0.74
+      },
+      "confusion_matrix": [
+        [
+          207,
+          8
+        ],
+        [
+          122,
+          163
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7516339869281046,
+        "Probe": 0.7818181818181819,
+        "R2L": 0.06493506493506493,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6741071428571429,
+      "recall_unseen_attacks": 0.19672131147540983,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10381200000013753,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n50_s0",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.751427288472641,
+        "precision_macro": 0.7843575797624494,
+        "attack_precision": 0.9214659685863874,
+        "attack_recall": 0.6175438596491228,
+        "fpr": 0.06976744186046512,
+        "accuracy": 0.752
+      },
+      "confusion_matrix": [
+        [
+          200,
+          15
+        ],
+        [
+          109,
+          176
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7777777777777778,
+        "Probe": 0.8727272727272727,
+        "R2L": 0.11688311688311688,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6696428571428571,
+      "recall_unseen_attacks": 0.4262295081967213,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10174766666659707,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n50_s1",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7096788601545402,
+        "precision_macro": 0.7825426019067637,
+        "attack_precision": 0.961038961038961,
+        "attack_recall": 0.519298245614035,
+        "fpr": 0.027906976744186046,
+        "accuracy": 0.714
+      },
+      "confusion_matrix": [
+        [
+          209,
+          6
+        ],
+        [
+          137,
+          148
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.673202614379085,
+        "Probe": 0.7818181818181819,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.59375,
+      "recall_unseen_attacks": 0.2459016393442623,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10478040000013304,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_4f_4f_n50_s2",
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7392950538255443,
+        "precision_macro": 0.7733544293029824,
+        "attack_precision": 0.91005291005291,
+        "attack_recall": 0.6035087719298246,
+        "fpr": 0.07906976744186046,
+        "accuracy": 0.74
+      },
+      "confusion_matrix": [
+        [
+          198,
+          17
+        ],
+        [
+          113,
+          172
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7450980392156863,
+        "Probe": 0.8545454545454545,
+        "R2L": 0.14285714285714285,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7053571428571429,
+      "recall_unseen_attacks": 0.22950819672131148,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10279993333339614,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n150_s0",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7999871991807476,
+        "precision_macro": 0.8186752816543401,
+        "attack_precision": 0.9383886255924171,
+        "attack_recall": 0.6947368421052632,
+        "fpr": 0.06046511627906977,
+        "accuracy": 0.8
+      },
+      "confusion_matrix": [
+        [
+          202,
+          13
+        ],
+        [
+          87,
+          198
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8496732026143791,
+        "Probe": 0.9454545454545454,
+        "R2L": 0.2077922077922078,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7857142857142857,
+      "recall_unseen_attacks": 0.36065573770491804,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10242000000001401,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n150_s1",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7711762344439984,
+        "precision_macro": 0.8112398112398113,
+        "attack_precision": 0.9621621621621622,
+        "attack_recall": 0.624561403508772,
+        "fpr": 0.03255813953488372,
+        "accuracy": 0.772
+      },
+      "confusion_matrix": [
+        [
+          208,
+          7
+        ],
+        [
+          107,
+          178
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8104575163398693,
+        "Probe": 0.9454545454545454,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6875,
+      "recall_unseen_attacks": 0.39344262295081966,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.1057311333332412,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n150_s2",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 150,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7630293682925262,
+        "precision_macro": 0.8046404992156659,
+        "attack_precision": 0.9562841530054644,
+        "attack_recall": 0.6140350877192983,
+        "fpr": 0.037209302325581395,
+        "accuracy": 0.764
+      },
+      "confusion_matrix": [
+        [
+          207,
+          8
+        ],
+        [
+          110,
+          175
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7973856209150327,
+        "Probe": 0.9090909090909091,
+        "R2L": 0.03896103896103896,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7008928571428571,
+      "recall_unseen_attacks": 0.29508196721311475,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10290793333327504,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n300_s0",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 0,
+      "is_primary": true,
+      "metrics": {
+        "macro_f1": 0.8019611843921408,
+        "precision_macro": 0.822872760800843,
+        "attack_precision": 0.9471153846153846,
+        "attack_recall": 0.6912280701754386,
+        "fpr": 0.05116279069767442,
+        "accuracy": 0.802
+      },
+      "confusion_matrix": [
+        [
+          204,
+          11
+        ],
+        [
+          88,
+          197
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8627450980392157,
+        "Probe": 0.9818181818181818,
+        "R2L": 0.14285714285714285,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7633928571428571,
+      "recall_unseen_attacks": 0.4262295081967213,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10267806666676431,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n300_s1",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7695122880014109,
+        "precision_macro": 0.8025229978354979,
+        "attack_precision": 0.9427083333333334,
+        "attack_recall": 0.6350877192982456,
+        "fpr": 0.05116279069767442,
+        "accuracy": 0.77
+      },
+      "confusion_matrix": [
+        [
+          204,
+          11
+        ],
+        [
+          104,
+          181
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8431372549019608,
+        "Probe": 0.9090909090909091,
+        "R2L": 0.025974025974025976,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7053571428571429,
+      "recall_unseen_attacks": 0.3770491803278688,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10294079999979051,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n300_s2",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 300,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.775392661757392,
+        "precision_macro": 0.811633406488712,
+        "attack_precision": 0.9576719576719577,
+        "attack_recall": 0.6350877192982456,
+        "fpr": 0.037209302325581395,
+        "accuracy": 0.776
+      },
+      "confusion_matrix": [
+        [
+          207,
+          8
+        ],
+        [
+          104,
+          181
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7908496732026143,
+        "Probe": 0.9818181818181818,
+        "R2L": 0.07792207792207792,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7232142857142857,
+      "recall_unseen_attacks": 0.3114754098360656,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.1031383999999586,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n50_s0",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 0,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7650970329948321,
+        "precision_macro": 0.8057925151348377,
+        "attack_precision": 0.9565217391304348,
+        "attack_recall": 0.6175438596491228,
+        "fpr": 0.037209302325581395,
+        "accuracy": 0.766
+      },
+      "confusion_matrix": [
+        [
+          207,
+          8
+        ],
+        [
+          109,
+          176
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8104575163398693,
+        "Probe": 0.8363636363636363,
+        "R2L": 0.07792207792207792,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7142857142857143,
+      "recall_unseen_attacks": 0.26229508196721313,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10229939999984101,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n50_s1",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 1,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7242900468706921,
+        "precision_macro": 0.7948413214239289,
+        "attack_precision": 0.9745222929936306,
+        "attack_recall": 0.5368421052631579,
+        "fpr": 0.018604651162790697,
+        "accuracy": 0.728
+      },
+      "confusion_matrix": [
+        [
+          211,
+          4
+        ],
+        [
+          132,
+          153
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7320261437908496,
+        "Probe": 0.7454545454545455,
+        "R2L": 0.0,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.6116071428571429,
+      "recall_unseen_attacks": 0.26229508196721313,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10461779999999028,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "rf_full_full_n50_s2",
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 50,
+      "seed": 2,
+      "is_primary": false,
+      "metrics": {
+        "macro_f1": 0.7837197007321488,
+        "precision_macro": 0.8129031177229398,
+        "attack_precision": 0.949238578680203,
+        "attack_recall": 0.656140350877193,
+        "fpr": 0.046511627906976744,
+        "accuracy": 0.784
+      },
+      "confusion_matrix": [
+        [
+          205,
+          10
+        ],
+        [
+          98,
+          187
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.8169934640522876,
+        "Probe": 0.9636363636363636,
+        "R2L": 0.11688311688311688,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.7276785714285714,
+      "recall_unseen_attacks": 0.39344262295081966,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 0.0,
+        "infer_ms_per_sample": 0.10306813333333291,
+        "n_fn_evals": 0,
+        "circuit": {
+          "num_qubits": 0,
+          "depth": 0,
+          "size": 0,
+          "count_ops": {},
+          "n_feature_params": 0,
+          "n_trainable_params": 0
+        }
+      },
+      "loss_history": []
+    },
+    {
+      "run_id": "vqc_zz_linear_n300_s0",
+      "model_family": "vqc",
+      "variant": "zz_linear",
+      "n_train": 300,
+      "seed": 0,
+      "is_primary": true,
+      "metrics": {
+        "macro_f1": 0.47062538907897905,
+        "precision_macro": 0.49332658321060385,
+        "attack_precision": 0.5670103092783505,
+        "attack_recall": 0.7719298245614035,
+        "fpr": 0.7813953488372093,
+        "accuracy": 0.534
+      },
+      "confusion_matrix": [
+        [
+          47,
+          168
+        ],
+        [
+          65,
+          220
+        ]
+      ],
+      "per_family_recall": {
+        "DoS": 0.7908496732026143,
+        "Probe": 0.7636363636363637,
+        "R2L": 0.7402597402597403,
+        "U2R": 0.0
+      },
+      "recall_seen_attacks": 0.8303571428571429,
+      "recall_unseen_attacks": 0.5573770491803278,
+      "n_unseen_attacks_in_test": 61,
+      "cost": {
+        "train_time_s": 405.9359363999997,
+        "infer_ms_per_sample": 1.096781466666774,
+        "n_fn_evals": 10,
+        "circuit": {
+          "num_qubits": 4,
+          "depth": 16,
+          "size": 28,
+          "count_ops": {
+            "cx": 9,
+            "ry": 8,
+            "p": 7,
+            "h": 4
+          },
+          "n_feature_params": 4,
+          "n_trainable_params": 8
+        }
+      },
+      "loss_history": [
+        0.9358253863540356,
+        0.9083933390156403,
+        0.9036482133008396,
+        0.9052162963157758,
+        0.903353182637331,
+        0.9016042745133175,
+        0.9013009180881992,
+        0.9016395447744704,
+        0.9031641265325391,
+        0.9025342784633347
+      ]
+    }
+  ],
+  "aggregates": [
+    {
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7163333805591402,
+      "macro_f1_std": 0.01127577739329676,
+      "attack_recall_mean": 0.5333333333333333,
+      "attack_recall_std": 0.022739441047045107,
+      "fpr_mean": 0.03255813953488372,
+      "fpr_std": 0.006577737499409745,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7253958678454394,
+      "macro_f1_std": 0.019731649302344546,
+      "attack_recall_mean": 0.5567251461988304,
+      "attack_recall_std": 0.03582080194412528,
+      "fpr_mean": 0.04496124031007751,
+      "fpr_std": 0.0043851583329398295,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "lr_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7264036505295434,
+      "macro_f1_std": 0.011030070878939917,
+      "attack_recall_mean": 0.552046783625731,
+      "attack_recall_std": 0.028118866152447484,
+      "fpr_mean": 0.03565891472868217,
+      "fpr_std": 0.015810913220442743,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 150,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7561123603728203,
+      "macro_f1_std": 0.006966348719151402,
+      "attack_recall_mean": 0.623391812865497,
+      "attack_recall_std": 0.0141322175129761,
+      "fpr_mean": 0.06666666666666667,
+      "fpr_std": 0.012207764145754746,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 300,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7473508710792361,
+      "macro_f1_std": 0.004570054351706004,
+      "attack_recall_mean": 0.6128654970760233,
+      "attack_recall_std": 0.013232407601151755,
+      "fpr_mean": 0.07286821705426356,
+      "fpr_std": 0.007905456610221372,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "lr_full",
+      "variant": "full",
+      "n_train": 50,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7090080120032732,
+      "macro_f1_std": 0.04565437178259917,
+      "attack_recall_mean": 0.5380116959064328,
+      "attack_recall_std": 0.06972565408556203,
+      "fpr_mean": 0.05581395348837209,
+      "fpr_std": 0.029660661193347274,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 150,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7446402484699638,
+      "macro_f1_std": 0.003234252863192795,
+      "attack_recall_mean": 0.5906432748538012,
+      "attack_recall_std": 0.0059637655129739855,
+      "fpr_mean": 0.048062015503875975,
+      "fpr_std": 0.009557231012355002,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 300,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7637787870163916,
+      "macro_f1_std": 0.018271756553766824,
+      "attack_recall_mean": 0.623391812865497,
+      "attack_recall_std": 0.03683746373806696,
+      "fpr_mean": 0.048062015503875975,
+      "fpr_std": 0.009557231012355002,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_4f",
+      "variant": "4f",
+      "n_train": 50,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7334670674842418,
+      "macro_f1_std": 0.017534858337108702,
+      "attack_recall_mean": 0.5801169590643275,
+      "attack_recall_std": 0.043385349686529635,
+      "fpr_mean": 0.05891472868217054,
+      "fpr_std": 0.022252248208383448,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 150,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7780642673057573,
+      "macro_f1_std": 0.015854632625179218,
+      "attack_recall_mean": 0.6444444444444445,
+      "attack_recall_std": 0.03582080194412528,
+      "fpr_mean": 0.043410852713178294,
+      "fpr_std": 0.012207764145754746,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 300,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7822887113836479,
+      "macro_f1_std": 0.014116169087962436,
+      "attack_recall_mean": 0.6538011695906433,
+      "attack_recall_std": 0.026464815202303562,
+      "fpr_mean": 0.046511627906976744,
+      "fpr_std": 0.006577737499409745,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "rf_full",
+      "variant": "full",
+      "n_train": 50,
+      "n_seeds": 3,
+      "macro_f1_mean": 0.7577022601992244,
+      "macro_f1_std": 0.024819118142366713,
+      "attack_recall_mean": 0.6035087719298246,
+      "attack_recall_std": 0.04970416224766266,
+      "fpr_mean": 0.034108527131782945,
+      "fpr_std": 0.011602038408601368,
+      "train_time_s_mean": 0.0
+    },
+    {
+      "model_family": "vqc",
+      "variant": "zz_linear",
+      "n_train": 300,
+      "n_seeds": 1,
+      "macro_f1_mean": 0.47062538907897905,
+      "macro_f1_std": 0.0,
+      "attack_recall_mean": 0.7719298245614035,
+      "attack_recall_std": 0.0,
+      "fpr_mean": 0.7813953488372093,
+      "fpr_std": 0.0,
+      "train_time_s_mean": 405.9359363999997
+    }
+  ],
+  "primary_run_ids": {
+    "rf_full": "rf_full_full_n300_s0",
+    "rf_4f": "rf_4f_4f_n300_s0",
+    "lr_full": "lr_full_full_n300_s0",
+    "vqc": "vqc_zz_linear_n300_s0"
+  },
+  "disagreement_analysis": {
+    "n_test": 500,
+    "rf_total_errors": 99,
+    "k_flagged": 260,
+    "flag_rate": 0.52,
+    "among_disagreements": {
+      "rf_right_vqc_wrong": 197,
+      "vqc_right_rf_wrong": 63
+    },
+    "triage_comparison": [
+      {
+        "method": "rf_vs_vqc",
+        "flagged": 260,
+        "rf_errors_caught": 63,
+        "coverage": 0.6363636363636364,
+        "review_yield": 0.2423076923076923
+      },
+      {
+        "method": "rf_vs_lr",
+        "flagged": 260,
+        "rf_errors_caught": 4,
+        "coverage": 0.04040404040404041,
+        "review_yield": 0.0
+      },
+      {
+        "method": "rf_vs_rf4f",
+        "flagged": 260,
+        "rf_errors_caught": 57,
+        "coverage": 0.0,
+        "review_yield": 0.0
+      },
+      {
+        "method": "rf_low_confidence_k",
+        "flagged": 260,
+        "rf_errors_caught": 0,
+        "coverage": 0.0,
+        "review_yield": 0.0
+      },
+      {
+        "method": "random_k_expected",
+        "flagged": 260,
+        "rf_errors_caught": 51.48,
+        "coverage": 0.52,
+        "review_yield": 0.198
+      }
+    ]
+  },
+  "notes": [
+    "controlled feasibility experiment; no quantum advantage claim"
+  ]
+}

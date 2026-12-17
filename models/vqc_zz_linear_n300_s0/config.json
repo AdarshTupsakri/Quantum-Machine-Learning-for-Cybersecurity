@@ -1,0 +1,1 @@
+{"feature_map": "zz", "reps": 1, "entanglement": "linear", "ansatz_reps": 1, "selected_features": ["src_bytes", "dst_bytes", "same_srv_rate", "dst_host_srv_count"], "optimizer": "SPSA", "maxiter": 10, "sampler_mode": "v2_shots"}

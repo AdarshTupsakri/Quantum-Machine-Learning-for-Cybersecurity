@@ -10,6 +10,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.inference import load_bundle, predict_frame, explain_record
+from src.data_pipeline import load_prepared
+from src.config import COLUMNS_41
 
 ROOT = Path(__file__).resolve().parent
 ART = ROOT / "artifacts"
@@ -32,6 +34,31 @@ def load_models():
     except Exception:
         return None
 
+def read_uploaded_csv(uploaded):
+    try:
+        headered = pd.read_csv(uploaded)
+        uploaded.seek(0)
+    except Exception:
+        headered = pd.DataFrame()
+
+    if set(COLUMNS_41).issubset(headered.columns):
+        raw = headered[COLUMNS_41].copy()
+    elif len(headered.columns) == 41:
+        raw = headered.copy()
+        raw.columns = COLUMNS_41
+    else:
+        uploaded.seek(0)
+        raw = pd.read_csv(uploaded, header=None)
+        if raw.shape[1] == 43:
+            raw = raw.iloc[:, :41]
+        elif raw.shape[1] > 41:
+            raw = raw.iloc[:, :41]
+        if raw.shape[1] == 41:
+            raw.columns = COLUMNS_41
+        else:
+            raise ValueError("Expected 41 NSL-KDD feature columns")
+    return raw
+
 results = load_results()
 predictions = load_predictions()
 source = results["data"]["source"]
@@ -40,6 +67,10 @@ st.title("Q-Sentinel")
 if source == "synthetic":
     st.error("SYNTHETIC DATA - not valid for research claims")
 st.caption("Noiseless simulator · 4 features · N≤300 · single 500-row test sample. Results indicate complementary behavior, not quantum advantage.")
+st.markdown(
+    "**How it works:** NSL-KDD traffic → leakage-free preprocessing → "
+    "4 selected features → RF/LR + 4-qubit VQC → disagreement-ranked analyst queue"
+)
 
 tab1, tab2, tab3 = st.tabs(["Threat Detection & Disagreement Triage", "Classical vs Quantum Benchmarks", "Quantum Behaviour Lab"])
 
@@ -47,23 +78,32 @@ with tab1:
     st.subheader("Threat Detection & Disagreement Triage")
     source_choice = st.sidebar.radio("Data source", ["Test batch (500)", "Upload CSV"])
     df = predictions.copy()
+    scenarios_path = ART / "scenarios.json"
+    if scenarios_path.exists():
+        scenarios = json.loads(scenarios_path.read_text(encoding="utf-8"))
+        if scenarios:
+            st.sidebar.markdown("### Demo scenarios")
+            for scenario in scenarios:
+                if st.sidebar.button(scenario["title"], key=f"scenario_{scenario['id']}"):
+                    st.session_state["selected_record"] = scenario["record_id"]
     if source_choice == "Upload CSV":
         uploaded = st.sidebar.file_uploader("Upload NSL-KDD CSV", type=["csv","txt"])
         if uploaded:
-            raw = pd.read_csv(uploaded, header=None if uploaded.name.endswith(".txt") else "infer")
-            if len(raw.columns) == 43:
-                raw = raw.iloc[:, :41]
-            elif len(raw.columns) > 41:
-                raw = raw.iloc[:, :41]
-            if len(raw) > 500:
-                st.warning("More than 500 rows; the first 500 rows were used.")
-                raw = raw.head(500)
-            bundle = load_models()
-            if bundle is not None:
-                df = predict_frame(raw, bundle)
-            else:
-                st.info("Primary model files are not available yet. Showing the test-batch view.")
-                df = predictions.head(len(raw)).copy()
+            try:
+                raw = read_uploaded_csv(uploaded)
+            except Exception as exc:
+                st.error(f"Could not read uploaded CSV: {exc}")
+                raw = None
+            if raw is not None:
+                if len(raw) > 500:
+                    st.warning("More than 500 rows; the first 500 rows were used.")
+                    raw = raw.head(500)
+                bundle = load_models()
+                if bundle is not None:
+                    df = predict_frame(raw, bundle)
+                else:
+                    st.info("Primary model files are not available yet. Showing the test-batch view.")
+                    df = predictions.head(len(raw)).copy()
         else:
             st.info("Upload a CSV to run live inference.")
 
@@ -84,7 +124,10 @@ with tab1:
     c1.metric("Total Scanned", len(df))
     c2.metric("Flagged Attacks", int(((df["vqc_pred"]==1)|(df["rf_full_pred"]==1)).sum()))
     c3.metric("Model Disagreements", int(df["disagreement"].sum()))
-    c4.metric("RF Errors Surfaced", f"{da.get('k_flagged',0)} flagged")
+    rf_errors = int((~df["rf_full_correct"].eq(True)).sum()) if "rf_full_correct" in df else 0
+    surfaced = int((df["disagreement"] & df["rf_full_correct"].eq(False)).sum()) if "rf_full_correct" in df else 0
+    coverage = surfaced / rf_errors if rf_errors else 0.0
+    c4.metric("RF Errors Surfaced", f"{coverage:.1%}")
 
     st.markdown("### Investigation Queue")
     queue_cols = ["rank","record_id","attack_family","y_true","priority","rf_full_pred","vqc_pred","disagreement","disagreement_type"]
@@ -94,7 +137,11 @@ with tab1:
         use_container_width=True, height=320)
 
     if not filtered.empty:
-        selected_id = st.selectbox("Selected record", filtered["record_id"].tolist())
+        record_ids = filtered["record_id"].tolist()
+        requested_id = st.session_state.get("selected_record")
+        default_index = record_ids.index(requested_id) if requested_id in record_ids else 0
+        selected_id = st.selectbox("Selected record", record_ids, index=default_index)
+        st.session_state["selected_record"] = selected_id
         row = filtered[filtered["record_id"] == selected_id].iloc[0]
         st.markdown("### Single-Packet Deep Inspector")
         left,right = st.columns([1,1])
@@ -118,7 +165,25 @@ with tab1:
         if pd.notna(row.get("y_true",np.nan)):
             st.success("Ground truth: " + ("ATTACK" if row["y_true"]==1 else "NORMAL"))
         if st.button("Re-run VQC live") and bundle is not None:
-            st.info("Live VQC inference is available from the model bundle.")
+            try:
+                prepared = load_prepared()
+                test_index = prepared.test_meta.index[
+                    prepared.test_meta["record_id"].astype(str) == str(selected_id)
+                ]
+                if len(test_index) == 1:
+                    position = prepared.test_meta.index.get_loc(test_index[0])
+                    probability = float(bundle.vqc.predict_proba_attack(
+                        prepared.X4_test[position:position + 1]
+                    )[0])
+                    prediction = int(probability >= 0.5)
+                    st.success(
+                        f"Live statevector result: {'ATTACK' if prediction == 1 else 'NORMAL'} "
+                        f"(P(attack)={probability:.3f})"
+                    )
+                else:
+                    st.warning("Live rerun is available for test-batch records.")
+            except Exception as exc:
+                st.warning(f"Live rerun unavailable: {exc}")
 
 with tab2:
     st.subheader("Classical vs Quantum Benchmarks")
@@ -137,6 +202,18 @@ with tab2:
             "FPR":[v["fpr"] for v in prim.values()],
         })
         st.dataframe(table,use_container_width=True)
+        recall_rows=[]
+        for label,rid in results["primary_run_ids"].items():
+            r=run_map.get(rid)
+            if r:
+                recall_rows.append({
+                    "Model":label,
+                    "Seen attack recall":r["recall_seen_attacks"],
+                    "Unseen attack recall":r["recall_unseen_attacks"],
+                })
+        if recall_rows:
+            st.markdown("### Previously unseen attacks")
+            st.dataframe(pd.DataFrame(recall_rows),use_container_width=True)
         melt=table.melt(id_vars="Model",var_name="Metric",value_name="Value")
         fig=px.bar(melt,x="Metric",y="Value",color="Model",barmode="group")
         st.plotly_chart(fig,use_container_width=True)
